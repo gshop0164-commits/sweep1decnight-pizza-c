@@ -16,6 +16,9 @@ if (PITCH.length > MAX_CHARS) {
 }
 if (PITCH.length < 1) throw new Error("pitch empty");
 if (PITCH.includes("\n")) throw new Error("pitch must not contain newlines");
+// The pitch must state the protein amount and the bake time.
+if (!PITCH.includes("250 g of protein")) throw new Error("pitch must state protein");
+if (!PITCH.includes("16 minutes")) throw new Error("pitch must state bake time");
 
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(out, { recursive: true });
